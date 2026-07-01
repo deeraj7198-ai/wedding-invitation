@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uday Kiran & Poojitha — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cinzel+Decorative:wght@400;700&family=Tiro+Telugu&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-deep:#3a0d14;
+    --maroon:#5c1320;
+    --gold:#c9a14a;
+    --gold-soft:#e3c684;
+    --ivory:#fbf3e7;
+    --blush:#d88fa3;
+    --rose-pink:#ff6b9d;
+    --rose-deep:#c84a6b;
+    --rose-light:#ffb3c6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--maroon-deep);
+    color:var(--ivory);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .rose-petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+  .rose-petal{
+    position:absolute;top:-8%;width:18px;height:18px;
+    background:radial-gradient(ellipse at 30% 30%, var(--rose-light), var(--rose-pink) 50%, var(--rose-deep) 90%);
+    border-radius:50% 0 50% 50%;opacity:.8;
+    box-shadow:0 2px 6px rgba(200,74,107,0.3);
+    animation:roseFall linear infinite;
+  }
+  @keyframes roseFall{
+    0%{transform:translateY(0) rotate(0deg) translateX(0) scale(1);opacity:0;}
+    10%{opacity:.85;}
+    50%{transform:translateY(50vh) rotate(180deg) translateX(30px) scale(0.9);}
+    100%{transform:translateY(110vh) rotate(720deg) translateX(-20px) scale(0.7);opacity:0;}
+  }
+
+  section{
+    position:relative;padding:80px 24px;max-width:760px;
+    margin:0 auto;text-align:center;z-index:2;
+  }
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;
+    padding-top:60px;padding-bottom:60px;
+  }
+  .eyebrow-line{
+    font-family:'Tiro Telugu',serif;font-size:1.05rem;
+    color:var(--gold-soft);letter-spacing:.08em;opacity:.9;
+  }
+  .blessing-row{
+    display:flex;gap:28px;font-size:.85rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold-soft);opacity:.8;
+    font-family:'Cormorant Garamond',serif;
+    flex-wrap:wrap;justify-content:center;
+  }
+  .ganesha-frame{
+    width:340px;height:340px;border-radius:50%;
+    border:5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;margin:18px 0 6px;
+    box-shadow:0 0 0 10px var(--maroon-deep),
+               0 0 0 14px rgba(201,161,74,0.35),
+               0 0 70px rgba(201,161,74,0.6),
+               inset 0 0 40px rgba(201,161,74,0.25);
+    animation:bloomIn 1.4s ease-out,divineGlow 4s ease-in-out infinite;
+    overflow:hidden;
+    background:#1a0608;
+  }
+  .ganesha-frame::before{
+    content:'';position:absolute;inset:-22px;
+    border:2px dashed var(--gold-soft);border-radius:50%;
+    opacity:.6;animation:spin 60s linear infinite;z-index:4;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes bloomIn{
+    0%{transform:scale(.4) rotateY(90deg);opacity:0;}
+    60%{transform:scale(1.08) rotateY(-5deg);}
+    100%{transform:scale(1) rotateY(0deg);opacity:1;}
+  }
+  @keyframes divineGlow{
+    0%,100%{box-shadow:0 0 0 10px var(--maroon-deep),0 0 0 14px rgba(201,161,74,0.35),0 0 70px rgba(201,161,74,0.6),inset 0 0 40px rgba(201,161,74,0.25);}
+    50%{box-shadow:0 0 0 10px var(--maroon-deep),0 0 0 14px rgba(255,107,157,0.5),0 0 100px rgba(255,107,157,0.7),inset 0 0 50px rgba(201,161,74,0.35);}
+  }
+  .ganesha-img{
+    width:100%;height:100%;object-fit:cover;
+    border-radius:50%;position:absolute;top:0;left:0;
+    z-index:2;filter:contrast(1.05) saturate(1.1);
+  }
+  .family-title{
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.9rem,5vw,2.9rem);color:var(--gold);
+    letter-spacing:.03em;text-shadow:0 2px 18px rgba(201,161,74,0.25);
+    line-height:1.3;margin-top:18px;
+  }
+  .subtitle-script{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:1.15rem;color:var(--ivory);opacity:.85;max-width:480px;
+  }
+  .date-pill{
+    margin-top:22px;display:inline-flex;align-items:center;gap:14px;
+    border:1px solid var(--gold);padding:10px 26px;border-radius:40px;
+    background:rgba(201,161,74,0.07);
+  }
+  .date-pill .day{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--gold);}
+  .date-pill .meta{text-align:left;font-size:.78rem;letter-spacing:.06em;color:var(--ivory);opacity:.85;}
+  .scroll-cue{
+    margin-top:50px;font-size:.75rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold-soft);opacity:.7;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-cue .line{
+    width:1px;height:34px;
+    background:linear-gradient(to bottom, var(--gold-soft), transparent);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:10px auto 36px;color:var(--gold);
+  }
+  .divider .line{height:1px;width:70px;background:linear-gradient(to right, transparent, var(--gold));}
+  .divider .line.flip{background:linear-gradient(to left, transparent, var(--gold));}
+  .divider svg{width:22px;height:22px;}
+  .couple-card{
+    background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0));
+    border:1px solid rgba(201,161,74,0.35);border-radius:18px;
+    padding:48px 32px;position:relative;
+  }
+  .label-eyebrow{
+    font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--blush);margin-bottom:10px;
+  }
+  .groom-name,.bride-name{
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.3rem,3.5vw,1.8rem);color:var(--gold);line-height:1.2;
+  }
+  .lineage{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:.95rem;color:var(--ivory);opacity:.75;
+    margin-top:10px;max-width:420px;margin-inline:auto;
+  }
+  .union-symbol{
+    margin:34px 0;font-family:'Cinzel Decorative',serif;
+    font-size:1.6rem;color:var(--blush);
+    display:flex;align-items:center;justify-content:center;gap:16px;
+  }
+  .union-symbol .knot{width:40px;height:40px;}
+  .ceremony-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:22px;
+    margin-top:36px;text-align:left;
+  }
+  @media (max-width:560px){.ceremony-grid{grid-template-columns:1fr;}}
+  .ceremony-item{border-left:2px solid var(--gold);padding:6px 0 6px 18px;}
+  .ceremony-item .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blush);margin-bottom:4px;}
+  .ceremony-item .v{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--ivory);}
+  .ceremony-item .v small{display:block;font-size:.85rem;opacity:.7;font-style:italic;margin-top:2px;}
+  .telugu-line{
+    font-family:'Tiro Telugu',serif;color:var(--gold-soft);
+    font-size:1.05rem;margin-top:30px;opacity:.9;line-height:1.8;
+  }
+  .venue-card{
+    margin-top:40px;background:rgba(201,161,74,0.06);
+    border:1px solid rgba(201,161,74,0.3);border-radius:16px;padding:36px 28px;
+  }
+  .venue-name{font-family:'Cinzel Decorative',serif;font-size:1.7rem;color:var(--gold);margin:10px 0 6px;}
+  .venue-addr{font-size:1rem;opacity:.85;}
+  .map-btn{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+    padding:11px 26px;border:1px solid var(--gold);border-radius:30px;
+    color:var(--gold);text-decoration:none;
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+    transition:background .3s,color .3s;
+  }
+  .map-btn:hover{background:var(--gold);color:var(--maroon-deep);}
+  .host-names{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ivory);margin-top:18px;}
+  .host-sub{font-size:.95rem;opacity:.7;margin-top:4px;}
+  .relatives-list{
+    margin-top:36px;display:grid;gap:10px;font-size:.95rem;
+    color:var(--ivory);opacity:.85;max-width:520px;margin-inline:auto;text-align:left;
+  }
+  .relatives-list .pair{
+    display:flex;justify-content:space-between;gap:12px;
+    border-bottom:1px solid rgba(201,161,74,0.15);
+    padding-bottom:8px;flex-wrap:wrap;
+  }
+  footer{text-align:center;padding:60px 24px 80px;}
+  .footer-emblem{width:60px;height:60px;margin:0 auto 18px;}
+  .footer-quote{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:1.2rem;color:var(--gold-soft);max-width:420px;margin:0 auto 18px;
+  }
+  .footer-meta{font-size:.85rem;opacity:.6;letter-spacing:.05em;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+  h2.section-title{
+    font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2rem);
+    color:var(--gold);letter-spacing:.04em;
+  }
+  #fireworks{position:fixed;inset:0;z-index:9998;pointer-events:none;}
+  @media (max-width:600px){
+    .ganesha-frame{width:280px;height:280px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="rose-petals" id="rosePetals"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blessing-row">
+    <span>Srirasthu</span><span>Subhamasthu</span><span>Avighnamasthu</span>
+  </div>
+  <div class="eyebrow-line">విన్నకోట వారి పెండ్లిపిలుపు</div>
+
+  <div class="ganesha-frame">
+    <img class="ganesha-img" src="ganesh.jpg" alt="Lord Ganesha">
+  </div>
+
+  <div class="family-title">Vinnakota's Family<br>Wedding Invitation</div>
+  <p class="subtitle-script">We solicit your gracious presence with family and friends on the auspicious occasion of the wedding ceremony of our beloved couple</p>
+
+  <div class="date-pill">
+    <div class="day">05</div>
+    <div class="meta">JULY 2026<br>SUNDAY · 10:50 AM</div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll to unfold</span><span class="line"></span></div>
+</section>
+
+<!-- COUPLE -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24" fill="none" stroke="#c9a14a" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span class="line flip"></span></div>
+
+  <div class="couple-card">
+    <div class="label-eyebrow">The Groom</div>
+    <div class="groom-name">Chi. Uday Kiran</div>
+    <p class="lineage">Grandson of Late Nageswara Rao &amp; Kamalamma<br>Son of Late Vinnakota Srikanth &amp; Vinnakota Aruna Devi</p>
+
+    <div class="union-symbol">
+      <svg class="knot" viewBox="0 0 40 40" fill="none" stroke="#d88fa3" stroke-width="1.6">
+        <path d="M10 20 C10 10, 30 10, 30 20 C30 30, 10 30, 10 20 Z"/>
+        <path d="M5 20h6M29 20h6"/>
+      </svg>
+      with
+      <svg class="knot" viewBox="0 0 40 40" fill="none" stroke="#d88fa3" stroke-width="1.6">
+        <path d="M10 20 C10 10, 30 10, 30 20 C30 30, 10 30, 10 20 Z"/>
+        <path d="M5 20h6M29 20h6"/>
+      </svg>
+    </div>
+
+    <div class="label-eyebrow">The Bride</div>
+    <div class="bride-name">Chi.Kum.Sow. Poojitha</div>
+    <p class="lineage">Granddaughter of Late Kothapeta Subbanna &amp; Late Ralla Rama Saraswati<br>Daughter of Smt. Kothapeta Nagalalitha &amp; Sri Kothapeta Arun Kumar, Kurnool</p>
+  </div>
+</section>
+
+<!-- CEREMONY -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24" fill="none" stroke="#c9a14a" stroke-width="1.2"><path d="M12 2v20M2 12h20" opacity="0"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg><span class="line flip"></span></div>
+  <h2 class="section-title">Sumuhurtham</h2>
+  <p class="telugu-line">శ్రీశ్రీశ్రీ పరాభవ నామ సంవత్సర నిజ జ్యేష్ఠ మాస బహుళ పంచమి<br>05-07-2026 ఆదివారము ఉదయం 10-50 నిముషాలకు, కన్యా లగ్నం</p>
+
+  <div class="ceremony-grid">
+    <div class="ceremony-item">
+      <div class="k">Date</div>
+      <div class="v">Sunday, 5th July 2026</div>
+    </div>
+    <div class="ceremony-item">
+      <div class="k">Auspicious Time</div>
+      <div class="v">10:50 AM <small>Kanya Lagnam</small></div>
+    </div>
+    <div class="ceremony-item">
+      <div class="k">Lunch</div>
+      <div class="v">12:00 PM</div>
+    </div>
+    <div class="ceremony-item">
+      <div class="k">Hindu Calendar</div>
+      <div class="v">Parabhava Jyeshta Masam <small>Bahula Panchami</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24" fill="none" stroke="#c9a14a" stroke-width="1.2"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span class="line flip"></span></div>
+  <h2 class="section-title">Venue</h2>
+  <div class="venue-card">
+    <div class="label-eyebrow">Wedding Hall</div>
+    <div class="venue-name">Mega Siri Function Hall</div>
+    <div class="venue-addr">Nandyal Checkpost, Kurnool – 518002</div>
+    <a class="map-btn" href="https://maps.app.goo.gl/FiSGaCVVxnxUxNbEA" target="_blank" rel="noopener">
+      View on Map
+    </a>
+  </div>
+</section>
+
+<!-- HOSTS -->
+<section class="reveal">
+  <div class="divider"><span class="line"></span><svg viewBox="0 0 24 24" fill="none" stroke="#c9a14a" stroke-width="1.2"><path d="M4 21V11l8-6 8 6v10"/><path d="M9 21v-6h6v6"/></svg><span class="line flip"></span></div>
+  <h2 class="section-title">With Love &amp; Blessings</h2>
+  <div class="host-names">Invited by</div>
+  <div class="host-names" style="font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.5rem;">Vinnakota Aruna Devi (W/o.)</div>
+  <div class="host-sub">Late Vinnakota Srikanth</div>
+
+  <div class="relatives-list">
+    <div class="pair"><span>Smt. V. Padmavathi &amp; Sri V. Anand Prasad</span><span>Smt. V. Saivani &amp; Sri V.V. Giri</span></div>
+    <div class="pair"><span>Smt. G. Sreelatha &amp; Sri G. Vijaya Krishna</span><span>Smt. K. Pujitha &amp; Sri K. Nikhil</span></div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <svg class="footer-emblem" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="46" stroke="#c9a14a" stroke-width="1"/>
+    <g fill="#c9a14a">
+      <ellipse cx="50" cy="58" rx="18" ry="14"/>
+      <circle cx="50" cy="40" r="12"/>
+    </g>
+  </svg>
+  <p class="footer-quote">"Two souls, one journey — united in the presence of family, blessed by tradition."</p>
+  <div class="footer-meta">VINNAKOTA · UDAY KIRAN &amp; POOJITHA · 05 JULY 2026</div>
+</footer>
+
+<script>
+  // Rose petals animation
+  const rosePetalsContainer = document.getElementById('rosePetals');
+  if(rosePetalsContainer){
+    const roseCount = window.innerWidth < 600 ? 18 : 35;
+    for(let i=0;i<roseCount;i++){
+      const p = document.createElement('div');
+      p.className='rose-petal';
+      p.style.left = Math.random()*100+'vw';
+      p.style.width = (10 + Math.random()*14)+'px';
+      p.style.height = p.style.width;
+      p.style.animationDuration = (7 + Math.random()*8)+'s';
+      p.style.animationDelay = (Math.random()*-20)+'s';
+      p.style.opacity = 0.5 + Math.random()*0.4;
+      rosePetalsContainer.appendChild(p);
+    }
+  }
+
+  // Scroll reveal animation
+  const reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold:.15});
+    reveals.forEach(r=>obs.observe(r));
+  } else {
+    reveals.forEach(r=>r.classList.add('show'));
+  }
+  setTimeout(()=>{ reveals.forEach(r=>r.classList.add('show')); }, 3000);
+
+  // Fireworks effect
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  });
+
+  const fwColors = ['#c9a14a','#e3c684','#d88fa3','#ff6b9d','#ffb3c6','#ffd700'];
+  const particles = [];
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function createFirework(x, y) {
+    const count = Math.floor(rand(50, 80));
+    const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
+      const speed = rand(2, 7);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: rand(0.012, 0.025),
+        size: rand(2, 4),
+        color
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.05; p.vx *= 0.99;
+      p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  canvas.addEventListener('touchstart', (e) => {
+    for (let t of e.touches) createFirework(t.clientX, t.clientY);
+  }, { passive: true });
+  canvas.addEventListener('touchmove', (e) => {
+    for (let t of e.touches) {
+      for(let i=0;i<3;i++) {
+        particles.push({
+          x: t.clientX + rand(-10,10),
+          y: t.clientY + rand(-10,10),
+          vx: rand(-1.5, 1.5),
+          vy: rand(-2, 0.5),
+          life: 1, decay: rand(0.04, 0.08),
+          size: rand(1.5, 2.5),
+          color: fwColors[Math.floor(Math.random() * fwColors.length)]
+        });
+      }
+    }
+  }, { passive: true });
+  canvas.addEventListener('mousedown', (e) => createFirework(e.clientX, e.clientY));
+  canvas.addEventListener('mousemove', (e) => {
+    if (e.buttons === 1) {
+      for(let i=0;i<3;i++) {
+        particles.push({
+          x: e.clientX + rand(-10,10),
+          y: e.clientY + rand(-10,10),
+          vx: rand(-1.5, 1.5),
+          vy: rand(-2, 0.5),
+          life: 1, decay: rand(0.04, 0.08),
+          size: rand(1.5, 2.5),
+          color: fwColors[Math.floor(Math.random() * fwColors.length)]
+        });
+      }
+    }
+  });
+
+  // Auto fireworks on scroll
+  let lastScrollY = window.scrollY;
+  let scrollAccum = 0;
+  window.addEventListener('scroll', () => {
+    const currentY = window.scrollY;
+    const delta = Math.abs(currentY - lastScrollY);
+    lastScrollY = currentY;
+    scrollAccum += delta;
+    if (scrollAccum > 100) {
+      scrollAccum = 0;
+      for (let i = 0; i < 2; i++) {
+        createFirework(rand(W * 0.2, W * 0.8), rand(H * 0.2, H * 0.7));
+      }
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
